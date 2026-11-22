@@ -1,0 +1,11 @@
+## Interface: 11200
+## Title: |cffff9e38Restock|r |cffffd6a8[Fostercare5988]|r
+## Notes: Rogues: buys the reagents for the poisons you want to carry, and Flash Powder, when you open a vendor
+## Author: Fostercare5988
+## X-Maintainer: Fostercare5988
+## Version: 1.0.0
+## SavedVariablesPerCharacter: RestockDB
+## LoadSavedVariablesFirst: 1
+Core.lua
+Learn.lua
+Vendor.lua
