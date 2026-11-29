@@ -32,7 +32,7 @@ rows[#rows + 1] = { "keepFlashPowder", "Flash Powder", "Flash Powder is bought u
 
 -- Fill the defaults now (the buying starts before the window registers the page),
 -- and clear every saved key no row owns (KNOWN_PATTERNS KP-64).
-local owned = { poisons = true }
+local owned = { poisons = true, minimap = true, minimapAngle = true }
 for _, row in ipairs(rows) do
     if type(row) == "table" then
         owned[row[1]] = true
@@ -40,6 +40,8 @@ for _, row in ipairs(rows) do
     end
 end
 for key in pairs(db) do if not owned[key] then db[key] = nil end end
+if type(db.minimap) ~= "boolean" then db.minimap = true end -- 1.1.0: the minimap button
+if type(db.minimapAngle) ~= "number" then db.minimapAngle = 336 end -- and the angle it was dragged to
 
 local category
 -- Rogues only: the page, the slash command and the events exist for no one else.
@@ -55,7 +57,15 @@ SettingsRegistrar:AddRegistrant(function()
             layout:AddInitializer(Settings.CreateControlInitializer("ClassicAPISettingsNumberBoxControlTemplate", setting, nil, row[3]))
         end
     end
+    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer("Minimap"))
+    local minimap = Settings.RegisterAddOnSetting(category, "Restock_minimap", "minimap", db, Settings.VarType.Boolean,
+        "Minimap button", true)
+    minimap:SetValueChangedCallback(function() R.MinimapButton() end)
+    Settings.CreateCheckbox(category, minimap,
+        "A button on the minimap: point at it for what you carry against each number; click it for this page.")
     Settings.RegisterAddOnCategory(category)
+    function R.OpenPage() Settings.OpenToCategory(category:GetID()) end
+    R.MinimapButton()
 
     local frame = CreateFrame("Frame")
     R.frame = frame
@@ -64,5 +74,5 @@ SettingsRegistrar:AddRegistrant(function()
     frame:RegisterEvent("MERCHANT_CLOSED")
     frame:RegisterEvent("TRADE_SKILL_SHOW")
     SLASH_RESTOCK1 = "/restock"
-    SlashCmdList.RESTOCK = function() Settings.OpenToCategory(category:GetID()) end
+    SlashCmdList.RESTOCK = R.OpenPage
 end)

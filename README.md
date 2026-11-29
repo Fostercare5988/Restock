@@ -18,6 +18,8 @@ For **World of Warcraft 1.12.1** with [ClassicAPI](https://github.com/brues-code
 
 Type **`/restock`**, or open **Game Menu > AddOn Options > Restock**, and set the numbers.
 
+The two vials on the minimap: **point** at them for what you carry against each number, **click** for the settings, **drag** to move them. The settings can hide the button.
+
 ## What it calls
 
 ClassicAPI: `C_MerchantFrame.GetItemInfo`, `C_Container.GetContainerItemInfo`, `C_Container.CalculateTotalNumberOfFreeBagSlots`, `C_Item.GetItemCount`, `C_Item.GetItemMaxStackSizeByID`, `C_Item.GetItemNameByID`, `GetTradeSkillItemID`, `GetTradeSkillReagentItemID`, `GetCoinTextureString`, `C_Timer.After`, the `BAG_UPDATE_DELAYED` event and the Settings window.

@@ -3,9 +3,11 @@
 ## Notes: Rogues: buys the reagents for the poisons you want to carry, and Flash Powder, when you open a vendor
 ## Author: Fostercare5988
 ## X-Maintainer: Fostercare5988
-## Version: 1.0.0
+## Version: 1.1.0
+## IconTexture: Interface\AddOns\Restock\media\Restock-Icon
 ## SavedVariablesPerCharacter: RestockDB
 ## LoadSavedVariablesFirst: 1
 Core.lua
 Learn.lua
 Vendor.lua
+Minimap.lua
