@@ -1,6 +1,6 @@
 -- Restock: a rogue's poison reagents and Flash Powder, bought when a vendor opens.
 -- Its page is in ClassicAPI's Settings window (AddOn Options, or /restock).
--- Doc headings are ClassicAPI's docs/API.md; "stock" is the client's own API.
+-- Doc headings are ClassicAPI's docs/api; "stock" is the client's own API.
 if not CLASSIC_API_VERSION then error("Restock needs ClassicAPI.", 0) end
 
 local _, R = ...

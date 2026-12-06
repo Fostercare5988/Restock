@@ -1,7 +1,7 @@
 -- The Poisons window teaches the addon: each poison's highest rank, its item and
 -- its recipe, per character. Only up: a collapsed header can hide the high ranks.
--- GetTradeSkillItemID and GetTradeSkillReagentItemID are in API.md's "GetItemID /
--- companions to the engine's GetItemLink family".
+-- GetTradeSkillItemID and GetTradeSkillReagentItemID are in Item.md's "Get*ItemID, companions
+-- to the engine's Get*ItemLink family".
 local _, R = ...
 local db = R.db
 

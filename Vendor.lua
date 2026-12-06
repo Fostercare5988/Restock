@@ -1,6 +1,6 @@
 -- At a vendor: the reagents for the poisons below their target, and Flash Powder,
 -- one purchase at a time. The plan is made again from the bags after each one, so a
--- lost purchase is bought again. Doc headings are in API.md: C_MerchantFrame.GetItemInfo,
+-- lost purchase is bought again. Doc headings are in docs/api: C_MerchantFrame.GetItemInfo,
 -- C_Container.GetContainerItemInfo (the buf form), C_Container.CalculateTotalNumberOfFreeBagSlots,
 -- C_Item.GetItemCount, C_Item.GetItemMaxStackSizeByID, BAG_UPDATE_DELAYED.
 local _, R = ...
@@ -90,7 +90,7 @@ end
 
 local Next
 
--- GAP: BuyMerchantItem reports no result (API.md, "No 'did it succeed' event"), so a
+-- GAP: BuyMerchantItem reports no result (no DLL doc names one for it), so a
 -- refused or lost purchase is known only by its items not arriving. A DLL should give
 -- a purchase result event, or return a request the result can be matched to.
 local function Missed(mine)
