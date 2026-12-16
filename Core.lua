@@ -69,7 +69,7 @@ SettingsRegistrar:AddRegistrant(function()
 
     local frame = CreateFrame("Frame")
     R.frame = frame
-    frame:SetScript("OnEvent", function() R.events[event]() end)
+    frame:SetScript("OnEvent", function(_, event) R.events[event]() end)
     frame:RegisterEvent("MERCHANT_SHOW")
     frame:RegisterEvent("MERCHANT_CLOSED")
     frame:RegisterEvent("TRADE_SKILL_SHOW")
