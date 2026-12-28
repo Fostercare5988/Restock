@@ -107,7 +107,7 @@ function Next()
     if not buy then return Stop() end
     -- At most one full stack per purchase, as the stock vendor window buys.
     local cap = buy.per > 1 and C_Item.GetItemMaxStackSizeByID(buy.id) or GetMerchantItemMaxStack(buy.slot)
-    local count = math.min(buy.bundles, math.max(1, math.floor((cap or 1) / buy.per)))
+    local count = math.clamp(math.floor((cap or 1) / buy.per), 1, buy.bundles)
     pending = { id = buy.id, want = C_Item.GetItemCount(buy.id) + count * buy.per }
     token = (token or 0) + 1
     local mine = token
